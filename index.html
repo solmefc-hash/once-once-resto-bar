@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONCE:ONCE | Resto-Bar</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="img/logowebnav.png" alt="ONCE:ONCE" class="nav-logo">
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio" onclick="toggleMenu()">INICIO</a></li>
+            <li><a href="#promociones" onclick="toggleMenu()">PROMOCIONES</a></li>
+            <li><a href="#menu" onclick="toggleMenu()">MENÚ</a></li>
+            <li><a href="#ubicacion" onclick="toggleMenu()">UBICACIÓN</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="javascript:void(0)" class="btn-reserva-top" onclick="realizarReserva()">RESERVAS</a>        
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-grid">
+            <div class="hero-img side-img pc-only"><img src="img/plato1.jpg" alt="" width="500px" height="500px"></div>
+            <div class="hero-main">
+                <img src="img/logo.PNG" alt="ONCE:ONCE" class="hero-logo">
+            </div>
+            <div class="hero-img side-img pc-only"><img src="img/plato2.jpg" alt="" width="500px" height="500px"></div>
+        </div>
+    </header>
+
+    <section id="promociones" class="section">
+    <h2 class="section-title">PROMOCIONES</h2>
+    <div class="promo-grid">
+        
+        <div class="promo-card">
+            <div class="promo-img-container">
+                <img src="img/promo capuchinos.png" onclick="abrirImagen(this)" alt="PROMO CAPUCHINO">
+            </div>
+            <div class="promo-separator"></div>
+            <div class="promo-info">
+                <h3>Lunes de Cappuchinos</h3>
+                <p>Por la compra de un cappuchino cupcake gratis. <br>*aplica de 6pm a 8pm*</p>
+                <span class="promo-price">$4.99</span>
+            </div>
+        </div>
+
+        <div class="promo-card">
+            <div class="promo-img-container">
+                <img src="img/promo micheladas.png" onclick="abrirImagen(this)" alt="PROMO MICHELADA">
+            </div>
+            <div class="promo-separator"></div>
+            <div class="promo-info">
+                <h3>Miercoles de Micheladas</h3>
+                <p>Micheladas 2x1</p>
+                <span class="promo-price">$10.99</span>
+            </div>
+        </div>
+
+        <div class="promo-card">
+            <div class="promo-img-container">
+                <img src="img/promo mojitos.png" onclick="abrirImagen(this)" alt="PROMO MOJITOS">
+            </div>
+            <div class="promo-separator"></div>
+            <div class="promo-info">
+                <h3>Viernes de Mojitos</h3>
+                <p>Mojitos 3x2</p>
+                <span class="promo-price">$19.99</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+  
+
+    <section id="menu" class="section dark-bg">
+        <h2 class="section-title yellow-text">NUESTRO MENÚ</h2>
+        <div class="menu-tabs">
+            <button class="tab active" onclick="cambiarCategoria(event, 'entradas')">Entradas</button>
+            <button class="tab" onclick="cambiarCategoria(event, 'fuertes')">Platos</button>
+            <button class="tab" onclick="cambiarCategoria(event, 'postres')">Postres</button>
+            <button class="tab" onclick="cambiarCategoria(event, 'bebidas')">Bebidas</button>
+        </div>
+        <div class="menu-content">
+            <div class="menu-lists-container">
+                <div id="entradas" class="menu-list active">
+    <div class="menu-item">
+        <span class="plato-nombre" onclick="abrirImagenMenu(this)" data-img="img/nachos.png">Nachos 11:11    </span>
+          <span class="btn-pedir-wa" onclick="consultarPlato('Nachos 11:11')">Pedir📲</span>
+          <span>$8</span>
+       
+    </div>
+    <div class="menu-item">
+    <span class="plato-nombre" onclick="abrirImagenMenu(this)" data-img="plato-carpaccio.jpg">Carpaccio de Res</span>
+    <span class="btn-pedir-wa" onclick="consultarPlato('Carpaccio de Res')">Pedir📲</span>
+    <span>$12</span>
+</div>
+    <div class="menu-item">
+        <span class="plato-nombre" onclick="abrirImagenMenu(this)" data-img="plato-tapas.jpg">Tapas de la Casa</span>
+         <span class="btn-pedir-wa" onclick="consultarPlato('Carpaccio de Res')">Pedir📲</span>
+        <span>$10</span>
+    </div>
+</div>
+                <div id="fuertes" class="menu-list">
+                    <div class="menu-item"><span>Risotto de Hongos</span> <span>$22</span></div>
+                    <div class="menu-item"><span>Salmón Grill</span> <span>$25</span></div>
+                </div>
+                <div id="postres" class="menu-list">
+                    <div class="menu-item"><span>Fondant</span> <span>$9</span></div>
+                </div>
+                <div id="bebidas" class="menu-list">
+                    <div class="menu-item"><span>Copa Vino</span> <span>$7</span></div>
+                </div>
+            </div>
+            <div class="menu-gallery pc-only">
+                <img src="img/galeria.png" alt="">
+                <img src="img/galeria.png" alt="">
+            </div>
+        </div>
+    </section>
+
+    <footer id="ubicacion" class="footer section dark-bg">
+        <h2 class="section-title yellow-text">UBICACIÓN</h2>
+        <div class="footer-container">
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1992.3300429157052!2d-79.006045!3d-2.9137911!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cd196dc7c82269%3A0xee39aede62a79f3!2sONCE%3AONCE%20Resto-Bar!5e0!3m2!1ses-419!2sec!4v1768950554934!5m2!1ses-419!2sec" styl width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="contact-info">
+                <p>📍 Mirador de Turi, Cuenca-Ecuador</p>
+                <div class="footer-btns">
+                    <a href="https://wa.me/+593987548742" class="btn-wa">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    <div class="contact-info">
+        
+        <div class="social-links">
+            <a href="https://instagram.com/tu_usuario" target="_blank" class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://facebook.com/tu_usuario" target="_blank" class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://tiktok.com/@tu_usuario" target="_blank" class="social-icon">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+    </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const links = document.getElementById("navLinks");
+            links.classList.toggle("show");
+        }
+
+        function cambiarCategoria(evt, catId) {
+            const lists = document.querySelectorAll(".menu-list");
+            lists.forEach(l => l.classList.remove("active"));
+            const tabs = document.querySelectorAll(".tab");
+            tabs.forEach(t => t.classList.remove("active"));
+            document.getElementById(catId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+       // Función para abrir la imagen
+function abrirImagen(elemento) {
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("imgFull");
+    const captionText = document.getElementById("caption");
+
+    // 1. Mostramos el modal con flex para que todo se centre
+    modal.style.display = "flex";
+
+    // 2. Cargamos la imagen (funciona para ambos casos)
+    modalImg.src = elemento.src || elemento.getAttribute("data-img");
+
+    // 3. Cargamos el título: 
+    // Si es del menú usa el texto, si es de promo usa el atributo 'alt'
+    captionText.innerHTML = elemento.innerText || elemento.alt || "Detalle";
+}
+
+// Usamos este método para asegurar que los eventos se asignen correctamente
+document.addEventListener('click', function (event) {
+    var modal = document.getElementById("imageModal");
+    
+    // Si el clic es en la X (clase close-modal)
+    if (event.target.classList.contains('close-modal')) {
+        modal.style.display = "none";
+    }
+    
+    // Si el clic es fuera de la imagen (en el fondo oscuro)
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+);
+function abrirImagenMenu(elemento) {
+    var modal = document.getElementById("imageModal");
+    var modalImg = document.getElementById("imgFull");
+    var captionText = document.getElementById("caption");
+
+    // Obtenemos la ruta de la imagen desde el atributo data-img
+    var rutaImagen = elemento.getAttribute("data-img");
+    
+    modal.style.display = "flex";
+    modalImg.src = rutaImagen;
+    captionText.innerHTML = elemento.innerText; // El título de la imagen será el nombre del plato
+}
+
+// Función para generar link de WhatsApp para el MENÚ
+function consultarPlato(nombrePlato) {
+    const telefono = "+593987548742"; // <-- REEMPLAZA CON TU NÚMERO (incluye código de país)
+    const mensaje = encodeURIComponent(`Hola ONCE:ONCE, me gustaría tener más información sobre el plato: ${nombrePlato}`);
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+}
+
+// Función para generar link de WhatsApp para PROMOCIONES
+function consultarPromo(nombrePromo) {
+    const telefono = "+593987548742"; // <-- REEMPLAZA CON TU NÚMERO
+    const mensaje = encodeURIComponent(`¡Hola! Me interesa la promoción: ${nombrePromo}. ¿Me dan más detalles?`);
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+}
+
+function realizarReserva() {
+    const telefono = "+593987548742"; // Reemplaza con tu número
+    
+    // Este es el texto que le aparecerá al cliente en su chat
+    const texto = "¡Hola ONCE:ONCE! 🥂\n\n" +
+                  "Me gustaría realizar una reserva:\n" +
+                  "- Nombre:\n" +
+                  "- Fecha:\n" +
+                  "- Hora:\n" +
+                  "- Número de personas:";
+    
+    const mensajeLink = encodeURIComponent(texto);
+    window.open(`https://wa.me/${telefono}?text=${mensajeLink}`, '_blank');
+}
+
+// Agrega esto a tu archivo .js
+document.addEventListener("DOMContentLoaded", function() {
+    const yearSpan = document.querySelector('.footer-bottom p');
+    const actualYear = new Date().getFullYear();
+    yearSpan.innerHTML = `&copy; ${actualYear} ONCE:ONCE. Todos los derechos reservados.`;
+});
+    </script>
+    <div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="imgFull">
+    <div id="caption"></div>
+</div>
+<div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="imgFull">
+    <div id="caption"></div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-bottom">
+        <div class="footer-divider"></div>
+        <p>&copy; 2026 ONCE:ONCE. Todos los derechos reservados.</p>
+        <p class="design-by">Diseño por <span class="gold-text">beTTo/LionArte</span></p>
+    </div>
+</footer>
+
+</body>
+</html>
