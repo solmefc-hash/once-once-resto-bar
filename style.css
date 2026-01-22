@@ -237,6 +237,54 @@ o dejarla así para asegurar el color */
     color: var(--gold);
     font-weight: bold;
 }
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(244, 190, 26, 0.2); /* Línea dorada sutil */
+    gap: 15px;
+}
+
+/* El nombre ocupa todo el espacio sobrante a la izquierda */
+.plato-nombre {
+    flex: 2; /* Toma la mayor parte del espacio */
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+/* Columna central: PEDIR */
+.btn-pedir-wa {
+    flex: 0 0 80px; /* Ancho fijo de 80px: no se encoge ni crece */
+    text-align: center;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* Columna derecha: PRECIO */
+.plato-precio {
+    flex: 0 0 70px; /* Ancho fijo de 70px */
+    text-align: right;
+    font-weight: bold;
+    color: #fff;
+    font-size: 1rem;
+}
+
+/* Efecto hover solo para la palabra pedir */
+.btn-pedir-wa:hover {
+    text-shadow: 0 0 10px var(--gold);
+    transform: scale(1.1);
+}
+
+.plato-nombre:hover {
+    color: var(--gold);
+    padding-left: 5px;
+    transition: all 0.3s ease;
+}
 
 @keyframes zoom {
     from {transform: scale(0.7); opacity: 0;}
